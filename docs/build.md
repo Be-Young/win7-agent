@@ -8,7 +8,7 @@ The EXE edition must be built on a machine with Go 1.20 available. The VS Code e
 scripts\build-win7-exe.cmd
 ```
 
-The script runs tests, builds `dist\agent-win7-x64\agent.exe`, and copies `config`, `skills`, and `docs`.
+The script runs tests, builds `dist\agent-win7-x64\agent.exe`, and copies `config`, `skills`, `docs`, and `LICENSE`.
 
 ## Package VS Code Extension VSIX
 
@@ -27,6 +27,7 @@ dist/win7-agent-vscode-0.4.4.vsix
 The VSIX contains:
 
 - `extension/package.json`
+- `extension/LICENSE.txt`
 - `extension/extension.js`
 - `extension/lib/core.js`
 - bundled `skills/`

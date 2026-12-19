@@ -94,3 +94,7 @@ In chat:
 - `Win7 Agent: Show Memory`
 - `Win7 Agent: Clear Memory`
 - `Win7 Agent: Open Chinese Manual`
+
+## License
+
+MIT License. See `LICENSE` in the repository root (or `LICENSE.txt` inside the packaged VSIX).

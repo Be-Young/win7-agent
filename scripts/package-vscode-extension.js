@@ -30,10 +30,12 @@ copyDir(extensionSrc, extensionStage, (sourcePath) => {
 copyIfExists(path.join(repoRoot, 'skills'), path.join(extensionStage, 'skills'));
 copyIfExists(path.join(repoRoot, 'config'), path.join(extensionStage, 'config'));
 copyIfExists(path.join(repoRoot, 'docs'), path.join(extensionStage, 'docs', 'cli'));
+copyIfExists(path.join(repoRoot, 'LICENSE'), path.join(extensionStage, 'LICENSE.txt'));
 copyIfExists(path.join(repoRoot, 'dist', 'agent-win7-x64', 'agent.exe'), path.join(extensionStage, 'agent.exe'));
 
+const hasLicense = fs.existsSync(path.join(extensionStage, 'LICENSE.txt'));
 fs.writeFileSync(path.join(stage, '[Content_Types].xml'), contentTypesXml(), 'utf8');
-fs.writeFileSync(path.join(stage, 'extension.vsixmanifest'), manifestXml(pkg), 'utf8');
+fs.writeFileSync(path.join(stage, 'extension.vsixmanifest'), manifestXml(pkg, hasLicense), 'utf8');
 
 childProcess.execFileSync('zip', ['-r', '-X', vsixPath, '.'], { cwd: stage, stdio: 'inherit' });
 console.log('created ' + vsixPath);
@@ -80,7 +82,10 @@ function remove(target) {
   }
 }
 
-function manifestXml(packageJson) {
+function manifestXml(packageJson, hasLicense) {
+  const licenseAsset = hasLicense
+    ? '\n    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true" />'
+    : '';
   return `<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
@@ -101,7 +106,7 @@ function manifestXml(packageJson) {
   <Assets>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Code.Readme" Path="extension/README.md" Addressable="true" />
-    <Asset Type="Microsoft.VisualStudio.Code.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Code.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />${licenseAsset}
   </Assets>
 </PackageManifest>
 `;

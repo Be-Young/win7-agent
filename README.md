@@ -70,3 +70,11 @@ The VSIX includes:
 - command execution with high-risk confirmation
 - office document drafting
 - bundled `agent.exe` reuse for `docx/xlsx` read/write features
+
+## Contributing
+
+Contributions for both the EXE edition and the VS Code extension edition are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for compatibility requirements, AI-assisted PR guidelines, and pre-PR checks.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
