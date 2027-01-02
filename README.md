@@ -15,6 +15,8 @@ Build on a machine with Go 1.20:
 scripts\build-win7-exe.cmd
 ```
 
+The default target is Windows 7 x64 (`dist\agent-win7-x64`). For 32-bit Windows 7 x86, pass `386` (or `x86`); pass `all` to build both packages. See [docs/build.md](docs/build.md) for details.
+
 The EXE edition supports:
 
 - OpenAI-compatible `POST /v1/chat/completions`
